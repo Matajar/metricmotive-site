@@ -388,7 +388,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       justify-content: flex-end;
       padding: calc(var(--nav-h) + 28px) 0 28px;
     }
-    .hero-copy { max-width: 720px; padding-bottom: 28px; }
+    .hero { position: relative; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(90deg, rgba(11,26,44,0.78) 0%, rgba(11,26,44,0.42) 34%, rgba(11,26,44,0.08) 58%, transparent 74%);
+    }
+    .hero-copy, .hero-bar { position: relative; z-index: 1; }
+    .hero-copy { max-width: 500px; padding-bottom: 28px; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -888,6 +898,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       .shot.wide { grid-column: auto; }
       .studio-frame img { height: 52vh; }
       .studio-caption { flex-direction: column; align-items: flex-start; }
+      .hero { padding-top: 42vh; }
+      .hero-copy { max-width: none; }
+      .hero::before {
+        background: linear-gradient(180deg, rgba(11,26,44,0.08) 0%, rgba(11,26,44,0.18) 36%, rgba(11,26,44,0.78) 62%, rgba(11,26,44,0.92) 100%);
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -919,7 +934,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     document.getElementById("hud-cue").textContent="Metric Motive · Calicut";
     document.getElementById("studio-status").textContent="Studio Live · Are you ready for your podcast?";
   }
-  window.addEventListener("DOMContentLoaded",()=>setTimeout(studioFallback,6500));
+  window.addEventListener("DOMContentLoaded",()=>setTimeout(studioFallback,14000));
 </script>
 <style id="compact-layout-20261225">
 /* Tighter section rhythm and cards; preserve the full-screen studio intro. */
@@ -1254,8 +1269,8 @@ section[id] { scroll-margin-top: 90px; }
     scene.background = new THREE.Color("#0B1A2C");
     scene.fog = new THREE.FogExp2("#0B1A2C", 0.018);
 
-    const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 80);
-    camera.position.set(0.15, 2.15, 9.6);
+    const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.1, 80);
+    camera.position.set(1.42, 1.82, 8.2);
 
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: false }); } catch (error) { studioFallback(); throw error; }
@@ -1278,7 +1293,7 @@ section[id] { scroll-margin-top: 90px; }
 
     scene.add(new THREE.AmbientLight(0x2a3d55, 0.78));
     scene.add(new THREE.HemisphereLight(0xd7e6f2, 0x0b1a2c, 0.4));
-    const key = new THREE.SpotLight(0xf1e3c6, 0, 32, Math.PI / 4.6, 0.38, 1.0);
+    const key = new THREE.SpotLight(0xffb000, 0, 32, Math.PI / 4.6, 0.38, 1.0);
     key.position.set(0.1, 6.6, 3.6);
     key.castShadow = true;
     key.shadow.mapSize.set(innerWidth < 768 ? 1024 : 2048, innerWidth < 768 ? 1024 : 2048);
@@ -1287,37 +1302,37 @@ section[id] { scroll-margin-top: 90px; }
     scene.add(key, key.target);
     key.target.position.set(2.18, 1.15, -1.55);
 
-    const rim = new THREE.DirectionalLight(0xc6a568, 0.48);
+    const rim = new THREE.DirectionalLight(0xffb000, 0.55);
     rim.position.set(-5.5, 4.2, -2.4);
     scene.add(rim);
-    const fill = new THREE.DirectionalLight(0xd7e6f2, 0.38);
+    const fill = new THREE.DirectionalLight(0xffc56a, 0.34);
     fill.position.set(5.2, 3.4, 3.4);
     scene.add(fill);
-    const frontFill = new THREE.PointLight(0x9fd4dc, 0.72, 14);
+    const frontFill = new THREE.PointLight(0xffb84a, 0.62, 14);
     frontFill.position.set(0, 2.4, 4.2);
     scene.add(frontFill);
-    const camFill = new THREE.PointLight(0xd7e6f2, 1.15, 8);
+    const camFill = new THREE.PointLight(0xffc56a, 0.95, 8);
     camFill.position.set(2.4, 2.1, 1.4);
     scene.add(camFill);
 
     const floor = new THREE.Mesh(
       new THREE.CircleGeometry(18, 64),
-      new THREE.MeshPhysicalMaterial({ color: 0x0e1a28, roughness: 0.22, metalness: 0.55, clearcoat: 0.4, envMapIntensity: 0.7 })
+      new THREE.MeshPhysicalMaterial({ color: 0x0e1a28, roughness: 0.68, metalness: 0.12, clearcoat: 0.04, envMapIntensity: 0.28 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
     const wall = new THREE.Mesh(
-      new THREE.BoxGeometry(12.4, 5.6, 0.28),
+      new THREE.BoxGeometry(22.4, 5.6, 0.28),
       new THREE.MeshStandardMaterial({ color: 0x173757, roughness: 0.86, metalness: 0.08 })
     );
-    wall.position.set(0, 2.8, -4.4);
+    wall.position.set(2.18, 2.8, -4.4);
     wall.receiveShadow = true;
     scene.add(wall);
 
-    for (let x = -5.6; x <= 5.6; x += 0.38) {
-      if (Math.abs(x) < 1.7) continue;
+    for (let x = -6.9; x <= 11.3; x += 0.38) {
+      if (Math.abs(x - 2.18) < 1.7) continue;
       const slat = new THREE.Mesh(
         new THREE.BoxGeometry(0.16, 5.1, 0.12),
         new THREE.MeshStandardMaterial({ color: 0x12263c, roughness: 0.9 })
@@ -1337,12 +1352,14 @@ section[id] { scroll-margin-top: 90px; }
 
     const wallGlowL = new THREE.Mesh(
       new THREE.BoxGeometry(0.07, 3.6, 0.04),
-      new THREE.MeshBasicMaterial({ color: 0xc6a568 })
+      new THREE.MeshBasicMaterial({ color: 0xe0b24a })
     );
-    wallGlowL.position.set(-4.55, 2.45, -4.16);
+    wallGlowL.position.set(-6.55, 2.45, -4.16);
     const wallGlowR = wallGlowL.clone();
     wallGlowR.material = new THREE.MeshBasicMaterial({ color: 0x3fb8bf });
-    wallGlowR.position.x = 4.55;
+    wallGlowR.position.x = 10.9;
+    wallGlowL.visible = false;
+    wallGlowR.visible = false;
     scene.add(wallGlowL, wallGlowR);
 
     const setRing = new THREE.Mesh(
@@ -1461,9 +1478,11 @@ section[id] { scroll-margin-top: 90px; }
     }
     const chairL = makeChair();
     const chairR = makeChair();
-    chairL.position.set(-6.4, 0, -2.22);
-    chairR.position.set(8.1, 0, -2.22);
+    chairL.position.set(1.18, 0, -2.22);
+    chairR.position.set(3.18, 0, -2.22);
     scene.add(chairL, chairR);
+    faceToward(chairL, 2.18, 1.95);
+    faceToward(chairR, 2.18, 1.95);
 
     function faceToward(obj, tx, tz) {
       obj.rotation.set(0, Math.atan2(tx - obj.position.x, tz - obj.position.z) + Math.PI, 0);
@@ -1513,7 +1532,9 @@ section[id] { scroll-margin-top: 90px; }
       g.position.set(side < 0 ? 0.52 : 3.84, 0, -1.55);
       return g;
     }
-    scene.add(makeMic(-1), makeMic(1));
+    const micL = makeMic(-1);
+    const micR = makeMic(1);
+    scene.add(micL, micR);
 
     function makeCinemaCam() {
       const cam = new THREE.Group();
@@ -1536,8 +1557,15 @@ section[id] { scroll-margin-top: 90px; }
       const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.135, 0.1, 28), camMat);
       hood.rotation.x = Math.PI / 2;
       hood.position.set(0, 1.32, 0.73);
-      const rec = new THREE.Mesh(new THREE.SphereGeometry(0.034, 16, 16), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
-      rec.position.set(0.16, 1.5, 0.16);
+      const rec = new THREE.Mesh(new THREE.SphereGeometry(0.078, 18, 18), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
+      rec.position.set(0.2, 1.6, 0.24);
+      const recHalo = new THREE.Mesh(
+        new THREE.SphereGeometry(0.13, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xff3b3b, transparent: true, opacity: 0.28 })
+      );
+      recHalo.position.copy(rec.position);
+      const recGlow = new THREE.PointLight(0xff2a2a, 1.15, 1.8);
+      recGlow.position.copy(rec.position);
       const viewfinder = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.11, 0.18), darkMat);
       viewfinder.position.set(-0.2, 1.44, -0.06);
       [[-0.18, -0.16], [0.18, -0.16], [0, 0.22]].forEach(([x, z]) => {
@@ -1547,9 +1575,11 @@ section[id] { scroll-margin-top: 90px; }
       });
       const head = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.06, 16), darkMat);
       head.position.y = 1.14;
-      cam.add(body, topHandle, lensBarrel, lens, glass, hood, rec, viewfinder, head);
+      cam.add(body, topHandle, lensBarrel, lens, glass, hood, rec, recHalo, recGlow, viewfinder, head);
       cam.scale.setScalar(1.16);
       cam.userData.rec = rec;
+      cam.userData.recHalo = recHalo;
+      cam.userData.recGlow = recGlow;
       return cam;
     }
     const camL = makeCinemaCam();
@@ -1572,15 +1602,15 @@ section[id] { scroll-margin-top: 90px; }
       const g = new THREE.Group();
       const panel = new THREE.Mesh(
         new THREE.BoxGeometry(0.98, 0.98, 0.07),
-        new THREE.MeshBasicMaterial({ color: 0xd5e2ee })
+        new THREE.MeshBasicMaterial({ color: 0xffb000 })
       );
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 0.05), darkMat);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 0.05), new THREE.MeshBasicMaterial({ color: 0xe39a12 }));
       frame.position.z = -0.03;
       const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 2.2, 12), darkMat);
       stand.position.set(0, -1.28, -0.02);
       g.add(frame, panel, stand);
       g.position.set(x, 2.58, -3.42);
-      const spot = new THREE.SpotLight(0xe8f1f8, 0, 16, Math.PI / 4.4, 0.38, 1.05);
+      const spot = new THREE.SpotLight(0xffb000, 0, 16, Math.PI / 4.4, 0.38, 1.05);
       spot.position.set(0, 0, 0.14);
       const target = new THREE.Object3D();
       scene.add(target);
@@ -1591,7 +1621,7 @@ section[id] { scroll-margin-top: 90px; }
       return g;
     }
     function aimSoftbox(soft, tx, ty, tz) {
-      const side = soft.position.x < 2.18 ? 0.34 : -0.34;
+      const side = soft.position.x < 2.18 ? 0.1 : -0.1;
       soft.rotation.y = Math.atan2(tx - soft.position.x, tz - soft.position.z) + side;
       soft.rotation.x = 0.4;
       soft.userData.target.position.set(tx, ty, tz);
@@ -1610,6 +1640,19 @@ section[id] { scroll-margin-top: 90px; }
     const startupShutter = document.getElementById("startup-shutter");
     const lookTarget = { x: 2.18, y: 1.22, z: -1.55 };
     let introBusy = false;
+    function restPose() {
+      const mobile = innerWidth < 760;
+      return mobile
+        ? { cx: 2.18, cy: 2.48, cz: 8.85, lx: 2.18, ly: 0.42, lz: -1.25 }
+        : { cx: 2.42, cy: 1.78, cz: 8.7, lx: 0.72, ly: 1.16, lz: -1.16 };
+    }
+    function applyRestPose() {
+      const pose = restPose();
+      camera.position.set(pose.cx, pose.cy, pose.cz);
+      lookTarget.x = pose.lx;
+      lookTarget.y = pose.ly;
+      lookTarget.z = pose.lz;
+    }
 
     function playShutter() {
       try {
@@ -1643,6 +1686,46 @@ section[id] { scroll-margin-top: 90px; }
 
     let intro;
     let bootTimer;
+    function parkSet() {
+      chairL.position.set(-6.8, 0, -2.22);
+      chairR.position.set(8.5, 0, -2.22);
+      chairL.rotation.y = -1.15;
+      chairR.rotation.y = 1.15;
+      micL.position.set(-5.4, 0, -1.55);
+      micR.position.set(8.2, 0, -1.55);
+      micL.rotation.y = -0.8;
+      micR.rotation.y = 0.8;
+      camL.position.set(-3.6, 0, 2.55);
+      camR.position.set(7.8, 0, 2.35);
+      camL.rotation.y = -0.7;
+      camR.rotation.y = 0.7;
+      softL.position.set(-4.4, 2.58, -3.42);
+      softR.position.set(8.6, 2.58, -3.42);
+      softL.rotation.set(0.08, 0.9, 0);
+      softR.rotation.set(0.08, -0.9, 0);
+      table.scale.setScalar(0.001);
+      table.rotation.y = -0.7;
+      key.intensity = 1.1;
+      softL.userData.spot.intensity = 0.2;
+      softR.userData.spot.intensity = 0.2;
+    }
+    function settleSet() {
+      chairL.position.set(1.18, 0, -2.22);
+      chairR.position.set(3.18, 0, -2.22);
+      micL.position.set(0.52, 0, -1.55);
+      micR.position.set(3.84, 0, -1.55);
+      micL.rotation.y = 0;
+      micR.rotation.y = 0;
+      camL.position.set(0.58, 0, 1.82);
+      camR.position.set(4.28, 0, 1.38);
+      softL.position.set(-0.62, 2.58, -3.42);
+      softR.position.set(4.98, 2.58, -3.42);
+      table.scale.setScalar(1);
+      table.rotation.y = 0;
+      aimCinemaCam();
+      aimSoftbox(softL, 1.18, 1.05, -2.22);
+      aimSoftbox(softR, 3.18, 1.05, -2.22);
+    }
     function replayIntro() {
       if (intro) intro.kill();
       if (bootTimer) clearTimeout(bootTimer);
@@ -1653,20 +1736,8 @@ section[id] { scroll-margin-top: 90px; }
       document.body.classList.add("booting");
       startup.classList.remove("is-done");
       introBusy = true;
-      camera.position.set(2.18, 1.42, 2.72);
-      lookTarget.x = 2.18;
-      lookTarget.y = 1.18;
-      lookTarget.z = -1.62;
-      chairL.position.set(1.18, 0, -2.22);
-      chairR.position.set(3.18, 0, -2.22);
-      camL.position.set(0.58, 0, 1.82);
-      camR.position.set(4.28, 0, 1.38);
-      aimCinemaCam();
-      key.intensity = 2.4;
-      softL.userData.spot.intensity = 1.55;
-      softR.userData.spot.intensity = 1.55;
-      aimSoftbox(softL, 1.18, 1.05, -2.22);
-      aimSoftbox(softR, 3.18, 1.05, -2.22);
+      applyRestPose();
+      parkSet();
       gsap.set(startup, { opacity: 1, scale: 1 });
       gsap.set(startupSlate, { opacity: 0, y: 18, scale: 0.92 });
       gsap.set(slateTop, { rotate: -18 });
@@ -1676,10 +1747,7 @@ section[id] { scroll-margin-top: 90px; }
       gsap.set(".nav-wrap, .reveal-hero, .hero-bar", { opacity: 0 });
 
       if (reduceMotion) {
-        camera.position.set(2.15, 1.72, 7.15);
-        lookTarget.x = 2.08;
-        lookTarget.y = 1.38;
-        lookTarget.z = -1.15;
+        settleSet();
         key.intensity = 3.5;
         softL.userData.spot.intensity = 1.85;
         softR.userData.spot.intensity = 1.85;
@@ -1693,52 +1761,52 @@ section[id] { scroll-margin-top: 90px; }
         defaults: { ease: "power3.out" },
         onComplete: () => { status.textContent = "Studio Live · Are you ready for your podcast?"; }
       });
-      intro.to(startupSlate, { opacity: 1, y: 0, scale: 1, duration: 0.55 }, 0.12);
-      intro.to(slateAction, { opacity: 1, y: 0, duration: 0.38 }, 0.48);
+      intro.to(startupSlate, { opacity: 1, y: 0, scale: 1, duration: 0.7 }, 0.18);
+      intro.to(slateAction, { opacity: 1, y: 0, duration: 0.5 }, 0.62);
       intro.to(slateTop, {
         rotate: 0,
-        duration: 0.16,
+        duration: 0.22,
         ease: "power4.in",
         onComplete: () => {
           hud.textContent = "Action · Metric Motive";
           playShutter();
         }
-      }, 1.05);
-      intro.to(startupCut, { opacity: 1, scale: 1, duration: 0.18 }, 1.18);
-      intro.to(startupShutter, { opacity: 0.88, duration: 0.06 }, 1.22);
-      intro.to(startupShutter, { opacity: 0, duration: 0.28 }, 1.3);
-      intro.to(startupCut, { opacity: 0, duration: 0.22 }, 1.42);
-      intro.to(startupSlate, { opacity: 0, scale: 1.08, duration: 0.32 }, 1.38);
-      intro.to(startup, { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 1.52);
-      intro.to(camera.position, { x: 2.15, y: 1.68, z: 7.15, duration: 2.35, ease: "power2.inOut" }, 1.58);
-      intro.to(lookTarget, { x: 2.08, y: 1.38, z: -1.15, duration: 2.35, ease: "power2.inOut" }, 1.58);
-      intro.to(key, { intensity: 3.7, duration: 1.2 }, 1.62);
-      intro.to(softL.userData.spot, { intensity: 1.95, duration: 1.05 }, 1.7);
-      intro.to(softR.userData.spot, { intensity: 1.95, duration: 1.05 }, 1.78);
-      intro.add(() => { hud.textContent = "Action · Metric Motive"; }, 1.72);
-      intro.to(softL.rotation, {
-        x: 0.36,
-        y: Math.atan2(1.18 - softL.position.x, -2.22 - softL.position.z) + 0.34,
-        duration: 0.95,
-        ease: "power2.inOut",
-        onUpdate: () => aimSoftbox(softL, 1.18, 1.05, -2.22)
-      }, 2.15);
-      intro.to(softR.rotation, {
-        x: 0.36,
-        y: Math.atan2(3.18 - softR.position.x, -2.22 - softR.position.z) - 0.34,
-        duration: 0.95,
-        ease: "power2.inOut",
-        onUpdate: () => aimSoftbox(softR, 3.18, 1.05, -2.22)
-      }, 2.22);
-      intro.add(openPage, 3.55);
+      }, 1.35);
+      intro.to(startup, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 1.62);
+      intro.to(softL.position, { x: -0.62, duration: 1.9, ease: "power2.out", onUpdate: () => aimSoftbox(softL, 1.18, 1.05, -2.22) }, 1.85);
+      intro.to(softR.position, { x: 4.98, duration: 1.9, ease: "power2.out", onUpdate: () => aimSoftbox(softR, 3.18, 1.05, -2.22) }, 2.15);
+      intro.to(key, { intensity: 3.7, duration: 1.8 }, 1.9);
+      intro.to(softL.userData.spot, { intensity: 2.25, duration: 1.5 }, 1.95);
+      intro.to(softR.userData.spot, { intensity: 2.25, duration: 1.5 }, 2.25);
+      intro.to(table.scale, { x: 1, y: 1, z: 1, duration: 1.15, ease: "back.out(1.2)" }, 3.15);
+      intro.to(table.rotation, { y: 0, duration: 1.35, ease: "power2.out" }, 3.15);
+      intro.to(chairL.position, { x: 1.18, duration: 2.05, ease: "power2.out", onUpdate: () => faceChairsForward() }, 3.45);
+      intro.to(chairL.rotation, { y: Math.atan2(2.18 - 1.18, 1.95 - (-2.22)) + Math.PI, duration: 2.05, ease: "power2.out" }, 3.45);
+      intro.to(chairR.position, { x: 3.18, duration: 2.05, ease: "power2.out", onUpdate: () => faceChairsForward() }, 3.85);
+      intro.to(chairR.rotation, { y: Math.atan2(2.18 - 3.18, 1.95 - (-2.22)) + Math.PI, duration: 2.05, ease: "power2.out" }, 3.85);
+      intro.to(micL.position, { x: 0.52, duration: 1.85, ease: "power2.out" }, 4.45);
+      intro.to(micL.rotation, { y: 0, duration: 1.85, ease: "power2.out" }, 4.45);
+      intro.to(micR.position, { x: 3.84, duration: 1.85, ease: "power2.out" }, 4.85);
+      intro.to(micR.rotation, { y: 0, duration: 1.85, ease: "power2.out" }, 4.85);
+      intro.to(camL.position, { x: 0.58, z: 1.82, duration: 2.15, ease: "power2.inOut", onUpdate: () => aimCinemaCam() }, 5.55);
+      intro.to(camR.position, { x: 4.28, z: 1.38, duration: 2.15, ease: "power2.inOut", onUpdate: () => aimCinemaCam() }, 5.95);
+      intro.to(startupCut, { opacity: 1, scale: 1, duration: 0.22 }, 8.25);
+      intro.to(startupShutter, { opacity: 0.88, duration: 0.08 }, 8.32);
+      intro.to(startupShutter, { opacity: 0, duration: 0.32 }, 8.42);
+      intro.to(startupCut, { opacity: 0, duration: 0.28 }, 8.58);
+      intro.add(() => { settleSet(); }, 8.75);
+      intro.add(openPage, 8.98);
       bootTimer = setTimeout(() => {
-        if (document.body.classList.contains("booting")) openPage();
-      }, 5200);
+        if (document.body.classList.contains("booting")) {
+          settleSet();
+          openPage();
+        }
+      }, 13000);
     }
     window.replayIntro = replayIntro;
 
     const mouse = { x: 0, y: 0 };
-    const look = new THREE.Vector3(2.08, 1.38, -1.15);
+    const look = new THREE.Vector3(0.72, 1.16, -1.16);
     addEventListener("mousemove", (e) => {
       mouse.x = (e.clientX / innerWidth) * 2 - 1;
       mouse.y = -(e.clientY / innerHeight) * 2 + 1;
@@ -1761,6 +1829,11 @@ section[id] { scroll-margin-top: 90px; }
       const recOn = Math.sin(t * 4.4) > 0 ? 0xff2a2a : 0x3a1010;
       camL.userData.rec.material.color.setHex(recOn);
       camR.userData.rec.material.color.setHex(recOn);
+      const recLit = recOn === 0xff2a2a;
+      camL.userData.recHalo.material.opacity = recLit ? 0.34 : 0.08;
+      camR.userData.recHalo.material.opacity = recLit ? 0.34 : 0.08;
+      camL.userData.recGlow.intensity = recLit ? 1.2 : 0.15;
+      camR.userData.recGlow.intensity = recLit ? 1.2 : 0.15;
       const mx = introBusy ? 0 : mouse.x * 0.16;
       const my = introBusy ? 0 : mouse.y * 0.08;
       look.x += (lookTarget.x + mx - look.x) * 0.045;
@@ -1776,6 +1849,7 @@ section[id] { scroll-margin-top: 90px; }
       camera.updateProjectionMatrix();
       renderer.setSize(innerWidth, innerHeight);
       renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      if (!introBusy) applyRestPose();
     });
 
     const startPage = () => {
