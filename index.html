@@ -166,10 +166,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     #action-flash {
       position: fixed;
       inset: 0;
-      z-index: 95;
+      z-index: 40;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(ellipse at center, rgba(255,244,221,.88) 0%, rgba(227,196,138,.45) 40%, rgba(227,196,138,.08) 75%, transparent 100%);
+      background: radial-gradient(circle, rgba(241,227,198,0.72) 0%, rgba(63,184,191,0.22) 42%, transparent 72%);
     }
     body.booting {
       overflow: hidden;
@@ -210,9 +210,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     .startup-frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
     .startup-frame::after { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
     .startup-slate {
-      width: min(500px, 82vw);
-      opacity: 1;
-      transform: none;
+      width: min(460px, 82vw);
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
       filter: drop-shadow(0 28px 50px rgba(0,0,0,0.55));
     }
     .slate-top {
@@ -242,7 +242,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     .slate-action {
       font-size: clamp(52px, 10vw, 78px);
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.22em;
       color: #E3C48A;
       line-height: 1;
       opacity: 0;
@@ -907,9 +907,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       }
     }
     @media (max-width: 980px) and (orientation: portrait) {
-      .hero::before {
-        background: linear-gradient(180deg, rgba(11,26,44,0.04) 0%, rgba(11,26,44,0.08) 34%, rgba(11,26,44,0.72) 61%, rgba(11,26,44,0.93) 100%);
-      }
+      .hero::before { background: linear-gradient(180deg, rgba(11,26,44,.04) 0%, rgba(11,26,44,.10) 34%, rgba(11,26,44,.72) 61%, rgba(11,26,44,.93) 100%); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -941,7 +939,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     document.getElementById("hud-cue").textContent="Metric Motive · Calicut";
     document.getElementById("studio-status").textContent="Studio Live · Are you ready for your podcast?";
   }
-  window.addEventListener("DOMContentLoaded",()=>setTimeout(studioFallback,14000));
+  window.addEventListener("DOMContentLoaded",()=>setTimeout(studioFallback,12500));
 </script>
 <style id="compact-layout-20261225">
 /* Tighter section rhythm and cards; preserve the full-screen studio intro. */
@@ -1313,7 +1311,7 @@ section[id] { scroll-margin-top: 90px; }
 
     scene.add(new THREE.AmbientLight(0x2a3d55, 0.78));
     scene.add(new THREE.HemisphereLight(0xd7e6f2, 0x0b1a2c, 0.4));
-    const key = new THREE.SpotLight(0xffb000, 0, 32, Math.PI / 4.6, 0.38, 1.0);
+    const key = new THREE.SpotLight(0xfff4e8, 0, 32, Math.PI / 4.6, 0.38, 1.0);
     key.position.set(0.1, 6.6, 3.6);
     key.castShadow = true;
     key.shadow.mapSize.set(innerWidth < 768 ? 1024 : 2048, innerWidth < 768 ? 1024 : 2048);
@@ -1322,16 +1320,16 @@ section[id] { scroll-margin-top: 90px; }
     scene.add(key, key.target);
     key.target.position.set(2.18, 1.15, -1.55);
 
-    const rim = new THREE.DirectionalLight(0xffb000, 0.55);
+    const rim = new THREE.DirectionalLight(0xffe7cc, 0.72);
     rim.position.set(-5.5, 4.2, -2.4);
     scene.add(rim);
-    const fill = new THREE.DirectionalLight(0xffc56a, 0.34);
+    const fill = new THREE.DirectionalLight(0xfff3e6, 0.5);
     fill.position.set(5.2, 3.4, 3.4);
     scene.add(fill);
-    const frontFill = new THREE.PointLight(0xffb84a, 0.62, 14);
+    const frontFill = new THREE.PointLight(0xfff6ee, 0.92, 14);
     frontFill.position.set(0, 2.4, 4.2);
     scene.add(frontFill);
-    const camFill = new THREE.PointLight(0xffc56a, 1.25, 8);
+    const camFill = new THREE.PointLight(0xfff8f2, 1.2, 8);
     camFill.position.set(2.4, 2.1, 1.4);
     scene.add(camFill);
 
@@ -1366,7 +1364,7 @@ section[id] { scroll-margin-top: 90px; }
       emissive: 0x5a4520, emissiveIntensity: 0.22, envMapIntensity: 1.25
     });
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x122033, metalness: 0.7, roughness: 0.34 });
-    const camMat = new THREE.MeshPhysicalMaterial({ color: 0x38516b, metalness: 0.62, roughness: 0.26, clearcoat: 0.28, clearcoatRoughness: 0.2 });
+    const camMat = new THREE.MeshStandardMaterial({ color: 0x2c425c, metalness: 0.55, roughness: 0.32 });
     const creamMat = new THREE.MeshStandardMaterial({ color: 0xd5dee8, roughness: 0.72, metalness: 0.04 });
     const oliveSeat = new THREE.MeshStandardMaterial({ color: 0x1f6f78, roughness: 0.78 });
 
@@ -1558,23 +1556,23 @@ section[id] { scroll-margin-top: 90px; }
 
     function makeCinemaCam() {
       const cam = new THREE.Group();
-      const body = new THREE.Mesh(roundedBar(0.42, 0.32, 0.5), camMat);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.32, 0.5), camMat);
       body.position.y = 1.32;
       body.castShadow = true;
       const topHandle = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.08, 0.26), darkMat);
       topHandle.position.set(0, 1.52, -0.04);
-      const lensBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.28, 40), camMat);
+      const lensBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.28, 28), camMat);
       lensBarrel.rotation.x = Math.PI / 2;
       lensBarrel.position.set(0, 1.32, 0.38);
-      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.22, 40), goldMat);
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.22, 28), goldMat);
       lens.rotation.x = Math.PI / 2;
       lens.position.set(0, 1.32, 0.6);
       const glass = new THREE.Mesh(
-        new THREE.CircleGeometry(0.09, 40),
+        new THREE.CircleGeometry(0.09, 28),
         new THREE.MeshPhysicalMaterial({ color: 0x8fe0e4, metalness: 0.15, roughness: 0.06, transparent: true, opacity: 0.85 })
       );
       glass.position.set(0, 1.32, 0.72);
-      const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.135, 0.1, 40), camMat);
+      const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.135, 0.1, 28), camMat);
       hood.rotation.x = Math.PI / 2;
       hood.position.set(0, 1.32, 0.73);
       const rec = new THREE.Mesh(new THREE.SphereGeometry(0.078, 18, 18), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
@@ -1596,7 +1594,7 @@ section[id] { scroll-margin-top: 90px; }
       const head = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.06, 16), darkMat);
       head.position.y = 1.14;
       cam.add(body, topHandle, lensBarrel, lens, glass, hood, rec, recHalo, recGlow, viewfinder, head);
-      cam.scale.setScalar(1.16);
+      cam.scale.setScalar(0.86);
       cam.userData.rec = rec;
       cam.userData.recHalo = recHalo;
       cam.userData.recGlow = recGlow;
@@ -1620,37 +1618,128 @@ section[id] { scroll-margin-top: 90px; }
 
     function makeSoftbox(x) {
       const g = new THREE.Group();
-      const panel = new THREE.Mesh(
-        new THREE.BoxGeometry(0.98, 0.98, 0.07),
-        new THREE.MeshBasicMaterial({ color: 0xffb000 })
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.038, 2.18, 14), darkMat);
+      stand.position.y = -1.24;
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.055, 22), darkMat);
+      base.position.y = -2.32;
+      const yoke = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.22, 12), goldMat);
+      yoke.position.y = -0.08;
+      const head = new THREE.Group();
+      head.position.y = 0.1;
+      const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.4, 0.48, 26), darkMat);
+      housing.rotation.x = Math.PI / 2;
+      const shade = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.56, 0.36, 0.36, 26, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0x1a2b40, metalness: 0.45, roughness: 0.38, side: THREE.DoubleSide })
       );
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 0.05), new THREE.MeshBasicMaterial({ color: 0xe39a12 }));
-      frame.position.z = -0.03;
-      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 2.2, 12), darkMat);
-      stand.position.set(0, -1.28, -0.02);
-      g.add(frame, panel, stand);
-      g.position.set(x, 2.58, -3.42);
-      const spot = new THREE.SpotLight(0xffb000, 0, 16, Math.PI / 4.4, 0.38, 1.05);
-      spot.position.set(0, 0, 0.14);
+      shade.rotation.x = Math.PI / 2;
+      shade.position.z = 0.28;
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.024, 10, 28), goldMat);
+      rim.position.z = 0.43;
+      const lens = new THREE.Mesh(
+        new THREE.CircleGeometry(0.48, 28),
+        new THREE.MeshBasicMaterial({ color: 0xfffdf8 })
+      );
+      lens.position.z = 0.41;
+      const halo = new THREE.Mesh(
+        new THREE.CircleGeometry(0.5, 28),
+        new THREE.MeshBasicMaterial({ color: 0xfff4e4, transparent: true, opacity: 0.28 })
+      );
+      halo.position.z = 0.4;
+      const glow = new THREE.PointLight(0xfff6ee, 1.8, 4.2);
+      glow.position.z = 0.55;
+      head.add(housing, shade, rim, halo, lens, glow);
+      const spot = new THREE.SpotLight(0xfff6ee, 1.7, 16, Math.PI / 5.1, 0.34, 1.05);
+      spot.position.set(0, 0, 0.42);
       const target = new THREE.Object3D();
       scene.add(target);
       spot.target = target;
-      g.add(spot);
+      head.add(spot);
+      g.add(stand, base, yoke, head);
+      g.position.set(x, 2.58, -3.42);
       g.userData.spot = spot;
       g.userData.target = target;
+      g.userData.head = head;
+      g.userData.lens = lens;
+      g.userData.glow = glow;
       return g;
     }
+    function softAimAngles(soft, tx, ty, tz) {
+      const head = soft.userData.head;
+      const dx = tx - soft.position.x;
+      const dy = ty - (soft.position.y + head.position.y);
+      const dz = tz - soft.position.z;
+      const inward = soft.position.x < 2.1 ? 0.46 : -0.46;
+      return {
+        y: Math.atan2(dx, dz) + inward,
+        x: Math.atan2(-dy, Math.hypot(dx, dz)) * 0.68
+      };
+    }
     function aimSoftbox(soft, tx, ty, tz) {
-      const side = soft.position.x < 2.18 ? 0.1 : -0.1;
-      soft.rotation.y = Math.atan2(tx - soft.position.x, tz - soft.position.z) + side;
-      soft.rotation.x = 0.4;
+      const head = soft.userData.head;
+      const aim = softAimAngles(soft, tx, ty, tz);
+      head.rotation.order = "YXZ";
+      head.rotation.y = aim.y;
+      head.rotation.x = aim.x;
       soft.userData.target.position.set(tx, ty, tz);
     }
     const softL = makeSoftbox(-0.62);
     const softR = makeSoftbox(4.98);
-    softL.rotation.set(0.08, 0.18, 0);
-    softR.rotation.set(0.08, -0.18, 0);
+    softL.rotation.set(0, 0, 0);
+    softR.rotation.set(0, 0, 0);
     scene.add(softL, softR);
+
+    function makeCeilingSpot(x, z) {
+      const g = new THREE.Group();
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.34, 12), darkMat);
+      stem.position.y = 0.22;
+      const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.3, 22), darkMat);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.016, 10, 24), goldMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = -0.15;
+      const lens = new THREE.Mesh(
+        new THREE.CircleGeometry(0.11, 22),
+        new THREE.MeshBasicMaterial({ color: 0xfff8f2 })
+      );
+      lens.rotation.x = -Math.PI / 2;
+      lens.position.y = -0.155;
+      const beam = new THREE.Mesh(
+        new THREE.ConeGeometry(0.62, 3.15, 28, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      beam.position.y = -1.72;
+      const spot = new THREE.SpotLight(0xffffff, 0, 16, Math.PI / 6.4, 0.28, 1.0);
+      spot.position.set(0, -0.12, 0);
+      spot.castShadow = true;
+      spot.shadow.mapSize.set(innerWidth < 768 ? 512 : 1024, innerWidth < 768 ? 512 : 1024);
+      const target = new THREE.Object3D();
+      scene.add(target);
+      spot.target = target;
+      g.add(stem, housing, rim, lens, beam, spot);
+      g.position.set(x, 3.88, z);
+      g.userData.spot = spot;
+      g.userData.target = target;
+      g.userData.beam = beam;
+      g.userData.lens = lens;
+      return g;
+    }
+    const ceilingDown = new THREE.Vector3(0, -1, 0);
+    const ceilingDir = new THREE.Vector3();
+    function aimCeilingSpot(group, tx, ty, tz) {
+      ceilingDir.set(tx - group.position.x, ty - group.position.y, tz - group.position.z).normalize();
+      group.quaternion.setFromUnitVectors(ceilingDown, ceilingDir);
+      group.userData.target.position.set(tx, ty, tz);
+    }
+    const ceilL = makeCeilingSpot(0.18, -0.38);
+    const ceilR = makeCeilingSpot(4.22, -0.38);
+    scene.add(ceilL, ceilR);
 
     const startup = document.getElementById("startup");
     const startupSlate = document.getElementById("startup-slate");
@@ -1659,57 +1748,62 @@ section[id] { scroll-margin-top: 90px; }
     const startupCut = document.getElementById("startup-cut");
     const startupShutter = document.getElementById("startup-shutter");
     const lookTarget = { x: 2.18, y: 1.22, z: -1.55 };
-    const actionFlash = document.getElementById("action-flash");
-    const orbit = { angle: 0, lift: 0, zoom: 0 };
     let introBusy = false;
-    function restPose() {
-      const portrait = innerWidth / innerHeight < 1;
-      if (portrait) {
-        return { cx: 2.18, cy: 2.48, cz: 8.85, lx: 2.18, ly: -0.22, lz: -1.25, fov: innerWidth < 760 ? 50 : 45 };
-      }
-      return { cx: 2.42, cy: 1.78, cz: 8.7, lx: 0.72, ly: 1.16, lz: -1.16, fov: 42 };
+    function frontPose() {
+      const mobile = innerWidth < 760 || innerWidth / innerHeight < 1;
+      return mobile
+        ? { cx: 2.18, cy: 3.28, cz: 12.15, lx: 2.18, ly: 1.08, lz: -1.12 }
+        : { cx: 2.18, cy: 1.92, cz: 8.85, lx: 2.05, ly: 1.16, lz: -1.08 };
     }
-    function applyRestPose() {
-      const pose = restPose();
+    function restPose() {
+      const mobile = innerWidth < 760 || innerWidth / innerHeight < 1;
+      return mobile
+        ? { cx: 2.18, cy: 3.35, cz: 12.45, lx: 2.18, ly: innerWidth < 760 ? -0.55 : 0.22, lz: -1.12 }
+        : { cx: 2.18, cy: 1.82, cz: 8.45, lx: 0.92, ly: 1.14, lz: -1.08 };
+    }
+    function assemblyPose() {
+      const mobile = innerWidth < 760 || innerWidth / innerHeight < 1;
+      return mobile
+        ? { cx: 2.18, cy: 3.42, cz: 12.75, lx: 2.18, ly: 1.15, lz: -1.18 }
+        : { cx: 2.18, cy: 2.18, cz: 9.55, lx: 2.18, ly: 1.28, lz: -1.12 };
+    }
+    function applyPose(pose) {
       camera.position.set(pose.cx, pose.cy, pose.cz);
-      camera.fov = pose.fov;
-      camera.updateProjectionMatrix();
       lookTarget.x = pose.lx;
       lookTarget.y = pose.ly;
       lookTarget.z = pose.lz;
       look.set(pose.lx, pose.ly, pose.lz);
       camera.lookAt(look);
     }
-
-    // A restrained front-side dolly arc avoids the studio's solid back wall.
-    // The camera rigs themselves turn through a full revolution on entry.
-    function applyOrbitPose() {
-      const pose = restPose();
-      const portrait = innerWidth / innerHeight < 1;
-      const a = orbit.angle * (portrait ? 0.55 : 1);
-      const cs = Math.cos(a), sn = Math.sin(a);
-      const px = 2.18, pz = -1.25;
-      const rotateX = (x,z) => px + (x-px)*cs + (z-pz)*sn;
-      const rotateZ = (x,z) => pz - (x-px)*sn + (z-pz)*cs;
-      camera.position.set(rotateX(pose.cx,pose.cz), pose.cy + orbit.lift, rotateZ(pose.cx,pose.cz));
-      look.set(rotateX(pose.lx,pose.lz), pose.ly, rotateZ(pose.lx,pose.lz));
-      camera.fov = pose.fov + orbit.zoom;
-      camera.updateProjectionMatrix();
-      camera.lookAt(look);
+    function applyRestPose() {
+      applyPose(restPose());
     }
-    function cameraArrival(cam, x, z, direction, update) {
-      const state = { x: cam.position.x, z: cam.position.z, turn: direction * Math.PI * 2 };
-      return { state, apply: () => {
-        cam.position.x = state.x;
-        cam.position.z = state.z;
-        aimOneCam(cam);
-        cam.rotation.y += state.turn;
-        if (update) update();
-      }, x, z };
+    function applyAssemblyPose() {
+      applyPose(assemblyPose());
+    }
+
+    function cameraArrival(cam, x, z, direction) {
+      const startX = cam.position.x;
+      const startZ = cam.position.z;
+      const state = { p: 0 };
+      const fullTurn = direction * Math.PI * 2;
+      return {
+        state,
+        apply: () => {
+          const p = state.p;
+          const travel = 1 - Math.pow(1 - p, 2.25);
+          cam.position.x = startX + (x - startX) * travel;
+          cam.position.z = startZ + (z - startZ) * travel;
+          aimOneCam(cam);
+          const spin = 1 - p * p * (3 - 2 * p);
+          cam.rotation.y += fullTurn * spin;
+        }
+      };
     }
 
     function playShutter() {
       try {
+        if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1723,6 +1817,7 @@ section[id] { scroll-margin-top: 90px; }
         gain.connect(ctx.destination);
         osc.start();
         osc.stop(ctx.currentTime + 0.11);
+        osc.onended = () => ctx.close().catch(() => {});
       } catch (err) {}
     }
 
@@ -1730,9 +1825,8 @@ section[id] { scroll-margin-top: 90px; }
       document.body.classList.remove("booting");
       startup.classList.add("is-done");
       introBusy = false;
-      orbit.angle = orbit.lift = orbit.zoom = 0;
       applyRestPose();
-      gsap.set(actionFlash, { opacity: 0 });
+      gsap.set("#action-flash", { opacity: 0 });
       setStudioRatio(studioPixelRatio());
       renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.needsUpdate = true;
@@ -1742,37 +1836,53 @@ section[id] { scroll-margin-top: 90px; }
         gsap.fromTo(".reveal-hero", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out" });
         gsap.fromTo(".hero-bar", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, delay: 0.18, ease: "power3.out" });
         gsap.set(".hero-copy", { opacity: 1 });
+      } else {
+        gsap.set(".nav-wrap, .hero-copy, .reveal-hero, .hero-bar", { opacity: 1, clearProps: "transform" });
       }
     }
 
     let intro;
     let bootTimer;
     function parkSet() {
-      chairL.position.set(-6.8, 0, -2.22);
-      chairR.position.set(8.5, 0, -2.22);
-      chairL.rotation.y = -1.15;
-      chairR.rotation.y = 1.15;
-      micL.position.set(-5.4, 0, -1.55);
-      micR.position.set(8.2, 0, -1.55);
-      micL.rotation.y = -0.8;
-      micR.rotation.y = 0.8;
-      camL.position.set(-3.6, 0, 2.55);
-      camR.position.set(7.8, 0, 2.35);
-      camL.rotation.y = -0.7;
-      camR.rotation.y = 0.7;
-      softL.position.set(-4.4, 2.58, -3.42);
-      softR.position.set(8.6, 2.58, -3.42);
-      softL.rotation.set(0.08, 0.9, 0);
-      softR.rotation.set(0.08, -0.9, 0);
-      table.scale.setScalar(0.001);
-      table.rotation.y = -0.7;
-      key.intensity = 1.1;
-      softL.userData.spot.intensity = 0.2;
-      softR.userData.spot.intensity = 0.2;
+      chairL.position.set(-11.6, 0, -2.22);
+      chairR.position.set(13.4, 0, -2.22);
+      chairL.rotation.set(0, Math.atan2(2.18 - 1.18, 1.95 - (-2.22)) + Math.PI + Math.PI * 2, 0);
+      chairR.rotation.set(0, Math.atan2(2.18 - 3.18, 1.95 - (-2.22)) + Math.PI - Math.PI * 2, 0);
+      micL.position.set(-9.2, 0, -1.55);
+      micR.position.set(12.6, 0, -1.55);
+      micL.rotation.y = Math.PI * 2;
+      micR.rotation.y = -Math.PI * 2;
+      camL.position.set(-9.6, 0, 3.55);
+      camR.position.set(13.4, 0, 3.35);
+      camL.rotation.set(-0.1, -0.55, 0);
+      camR.rotation.set(-0.1, 0.55, 0);
+      softL.position.set(-8.8, 2.58, -3.42);
+      softR.position.set(12.6, 2.58, -3.42);
+      softL.rotation.set(0, Math.PI * 2, 0);
+      softR.rotation.set(0, -Math.PI * 2, 0);
+      softL.userData.head.rotation.set(0, 0, 0);
+      softR.userData.head.rotation.set(0, 0, 0);
+      softL.userData.target.position.set(1.18, 1.05, -2.22);
+      softR.userData.target.position.set(3.18, 1.05, -2.22);
+      table.scale.setScalar(1);
+      table.position.y = -1.45;
+      table.rotation.y = 0;
+      key.intensity = 2.8;
+      softL.userData.spot.intensity = 1.7;
+      softR.userData.spot.intensity = 1.7;
+      softL.userData.glow.intensity = 1.15;
+      softR.userData.glow.intensity = 1.15;
+      aimCeilingSpot(ceilL, -0.55, 1.35, 0.85);
+      aimCeilingSpot(ceilR, 4.95, 1.35, 0.85);
+      ceilL.userData.spot.intensity = 0;
+      ceilR.userData.spot.intensity = 0;
+      ceilL.userData.beam.material.opacity = 0;
+      ceilR.userData.beam.material.opacity = 0;
     }
     function settleSet() {
       chairL.position.set(1.18, 0, -2.22);
       chairR.position.set(3.18, 0, -2.22);
+      faceChairsForward();
       micL.position.set(0.52, 0, -1.55);
       micR.position.set(3.84, 0, -1.55);
       micL.rotation.y = 0;
@@ -1781,11 +1891,20 @@ section[id] { scroll-margin-top: 90px; }
       camR.position.set(4.28, 0, 1.38);
       softL.position.set(-0.62, 2.58, -3.42);
       softR.position.set(4.98, 2.58, -3.42);
+      softL.rotation.set(0, 0, 0);
+      softR.rotation.set(0, 0, 0);
       table.scale.setScalar(1);
+      table.position.y = 0;
       table.rotation.y = 0;
       aimCinemaCam();
       aimSoftbox(softL, 1.18, 1.05, -2.22);
       aimSoftbox(softR, 3.18, 1.05, -2.22);
+      aimCeilingSpot(ceilL, 1.18, 1.05, -2.22);
+      aimCeilingSpot(ceilR, 3.18, 1.05, -2.22);
+      ceilL.userData.spot.intensity = 4.4;
+      ceilR.userData.spot.intensity = 4.4;
+      ceilL.userData.beam.material.opacity = 0.18;
+      ceilR.userData.beam.material.opacity = 0.18;
     }
     function replayIntro() {
       if (intro) intro.kill();
@@ -1797,18 +1916,16 @@ section[id] { scroll-margin-top: 90px; }
       document.body.classList.add("booting");
       startup.classList.remove("is-done");
       introBusy = true;
-      orbit.angle = -0.22; orbit.lift = 0.21; orbit.zoom = 2.5;
-      applyOrbitPose();
+      applyPose(frontPose());
       parkSet();
       setStudioRatio(introRatio());
       renderer.shadowMap.autoUpdate = true;
       renderer.shadowMap.needsUpdate = true;
-      renderState.lastFrame = 0;
-      renderState.slowFrames = renderState.sampleFrames = 0;
+      renderState.lastFrame = renderState.slowFrames = renderState.sampleFrames = 0;
       renderState.dirty = true;
-      gsap.set(actionFlash, { opacity: 0 });
+      gsap.set("#action-flash", { opacity: 0 });
       gsap.set(startup, { opacity: 1, scale: 1 });
-      gsap.set(startupSlate, { opacity: 0, y: 8, scale: 0.98 });
+      gsap.set(startupSlate, { opacity: 0, y: 18, scale: 0.92 });
       gsap.set(slateTop, { rotate: -18 });
       gsap.set(slateAction, { opacity: 0, y: 10 });
       gsap.set(startupCut, { opacity: 0, scale: 1.18 });
@@ -1817,9 +1934,12 @@ section[id] { scroll-margin-top: 90px; }
 
       if (reduceMotion) {
         settleSet();
-        key.intensity = 3.5;
-        softL.userData.spot.intensity = 1.85;
-        softR.userData.spot.intensity = 1.85;
+        applyRestPose();
+        key.intensity = 4.1;
+        softL.userData.spot.intensity = 2.35;
+        softR.userData.spot.intensity = 2.35;
+        ceilL.userData.spot.intensity = 4.4;
+        ceilR.userData.spot.intensity = 4.4;
         hud.textContent = "Studio live · Calicut";
         status.textContent = "Studio Live · Are you ready for your podcast?";
         openPage();
@@ -1830,51 +1950,84 @@ section[id] { scroll-margin-top: 90px; }
         defaults: { ease: "power3.out" },
         onComplete: () => { hud.textContent = "Studio live · Calicut"; status.textContent = "Studio Live · Are you ready for your podcast?"; }
       });
-      intro.to(startupSlate, { opacity: 1, y: 0, scale: 1, duration: 0.42 }, 0);
-      intro.to(slateAction, { opacity: 1, y: 0, duration: 0.38 }, 0.18);
+      intro.to(startupSlate, { opacity: 1, y: 0, scale: 1, duration: 0.55 }, 0.14);
+      intro.to(slateAction, { opacity: 1, y: 0, duration: 0.4 }, 0.5);
       intro.to(slateTop, {
         rotate: 0,
-        duration: 0.22,
+        duration: 0.18,
         ease: "power4.in",
         onComplete: () => {
           hud.textContent = "Action · Metric Motive";
           playShutter();
         }
-      }, 1.55);
-      intro.to(actionFlash, { opacity: 0.56, duration: 0.10, ease: "power2.out" }, 1.77);
-      intro.to(actionFlash, { opacity: 0, duration: 0.48, ease: "power2.out" }, 1.87);
-      intro.to(startup, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 1.82);
-      intro.to(orbit, { angle: 0.19, lift: 0.05, zoom: -0.5, duration: 3.15, ease: "power2.inOut", onUpdate: applyOrbitPose }, 1.83);
-      intro.to(orbit, { angle: 0, lift: 0, zoom: 0, duration: 2.08, ease: "power3.out", onUpdate: applyOrbitPose }, 4.98);
-      intro.to(softL.position, { x: -0.62, duration: 1.45, ease: "power3.out", onUpdate: () => aimSoftbox(softL, 1.18, 1.05, -2.22) }, 1.82);
-      intro.to(softR.position, { x: 4.98, duration: 1.45, ease: "power3.out", onUpdate: () => aimSoftbox(softR, 3.18, 1.05, -2.22) }, 2.05);
-      intro.to(key, { intensity: 3.7, duration: 1.5 }, 1.88);
-      intro.to(softL.userData.spot, { intensity: 2.25, duration: 1.25 }, 1.92);
-      intro.to(softR.userData.spot, { intensity: 2.25, duration: 1.25 }, 2.12);
-      intro.to(table.scale, { x: 1, y: 1, z: 1, duration: 1.1, ease: "power3.out" }, 2.64);
-      intro.to(table.rotation, { y: 0, duration: 1.2, ease: "power3.out" }, 2.64);
-      intro.to(chairL.position, { x: 1.18, duration: 1.65, ease: "power3.out", onUpdate: faceChairsForward }, 2.94);
-      intro.to(chairR.position, { x: 3.18, duration: 1.65, ease: "power3.out", onUpdate: faceChairsForward }, 3.14);
-      intro.to(micL.position, { x: 0.52, duration: 1.5, ease: "power3.out" }, 3.64);
-      intro.to(micL.rotation, { y: 0, duration: 1.5, ease: "power3.out" }, 3.64);
-      intro.to(micR.position, { x: 3.84, duration: 1.5, ease: "power3.out" }, 3.85);
-      intro.to(micR.rotation, { y: 0, duration: 1.5, ease: "power3.out" }, 3.85);
-      const leftArrival = cameraArrival(camL, 0.58, 1.82, 1, faceChairsForward);
-      const rightArrival = cameraArrival(camR, 4.28, 1.38, -1, faceChairsForward);
-      intro.to(leftArrival.state, { x: leftArrival.x, z: leftArrival.z, turn: 0, duration: 2.25, ease: "power3.out", onUpdate: leftArrival.apply }, 4.5);
-      intro.to(rightArrival.state, { x: rightArrival.x, z: rightArrival.z, turn: 0, duration: 2.25, ease: "power3.out", onUpdate: rightArrival.apply }, 4.72);
-      intro.add(() => { settleSet(); applyRestPose(); }, 7.09);
-      intro.add(openPage, 7.28);
+      }, 1.12);
+      intro.to("#action-flash", { opacity: 0.78, duration: 0.1 }, 1.14);
+      intro.to("#action-flash", { opacity: 0, duration: 0.55 }, 1.28);
+      intro.to(startupShutter, { opacity: 0.7, duration: 0.1 }, 1.14);
+      intro.to(startupShutter, { opacity: 0, duration: 0.48 }, 1.28);
+      intro.to(startup, { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 1.7);
+      intro.to(camera.position, { x: assemblyPose().cx, y: assemblyPose().cy, z: assemblyPose().cz, duration: 1.35, ease: "power2.inOut" }, 1.72);
+      intro.to(lookTarget, { x: assemblyPose().lx, y: assemblyPose().ly, z: assemblyPose().lz, duration: 1.35, ease: "power2.inOut" }, 1.72);
+      intro.to(softL.position, { x: -0.62, duration: 1.85, ease: "power2.out", onUpdate: () => softL.userData.target.position.set(1.18, 1.05, -2.22) }, 1.85);
+      intro.to(softL.rotation, { y: 0, duration: 1.85, ease: "power2.inOut" }, 1.85);
+      intro.to(softR.position, { x: 4.98, duration: 1.85, ease: "power2.out", onUpdate: () => softR.userData.target.position.set(3.18, 1.05, -2.22) }, 2.12);
+      intro.to(softR.rotation, { y: 0, duration: 1.85, ease: "power2.inOut" }, 2.12);
+      intro.add(() => {
+        softL.userData.head.rotation.order = "YXZ";
+        softR.userData.head.rotation.order = "YXZ";
+      }, 3.68);
+      intro.to(softL.userData.head.rotation, { y: () => softAimAngles(softL, 1.18, 1.05, -2.22).y, x: () => softAimAngles(softL, 1.18, 1.05, -2.22).x, duration: 0.9, ease: "power2.inOut" }, 3.72);
+      intro.to(softR.userData.head.rotation, { y: () => softAimAngles(softR, 3.18, 1.05, -2.22).y, x: () => softAimAngles(softR, 3.18, 1.05, -2.22).x, duration: 0.9, ease: "power2.inOut" }, 3.98);
+      intro.to(key, { intensity: 3.6, duration: 1.25 }, 1.9);
+      intro.to(softL.userData.spot, { intensity: 2.35, duration: 1.1 }, 1.95);
+      intro.to(softR.userData.spot, { intensity: 2.35, duration: 1.1 }, 2.15);
+      intro.to(table.position, { y: 0, duration: 1.15, ease: "power2.out" }, 2.55);
+      const chairLYaw = Math.atan2(2.18 - 1.18, 1.95 - (-2.22)) + Math.PI;
+      const chairRYaw = Math.atan2(2.18 - 3.18, 1.95 - (-2.22)) + Math.PI;
+      intro.to(chairL.position, { x: 1.18, z: -2.22, duration: 2.05, ease: "power2.out" }, 3.05);
+      intro.to(chairL.rotation, { y: chairLYaw, duration: 2.05, ease: "power2.inOut" }, 3.05);
+      intro.to(chairR.position, { x: 3.18, z: -2.22, duration: 2.05, ease: "power2.out" }, 3.48);
+      intro.to(chairR.rotation, { y: chairRYaw, duration: 2.05, ease: "power2.inOut" }, 3.48);
+      intro.to(micL.position, { x: 0.52, duration: 1.7, ease: "power2.out" }, 4.35);
+      intro.to(micL.rotation, { y: 0, duration: 1.7, ease: "power2.inOut" }, 4.35);
+      intro.to(micR.position, { x: 3.84, duration: 1.7, ease: "power2.out" }, 4.58);
+      intro.to(micR.rotation, { y: 0, duration: 1.7, ease: "power2.inOut" }, 4.58);
+      const leftCeilAim = { x: -0.55, y: 1.35, z: 0.85 };
+      const rightCeilAim = { x: 4.95, y: 1.35, z: 0.85 };
+      intro.to(leftCeilAim, {
+        x: 1.18, y: 1.05, z: -2.22, duration: 0.95, ease: "power2.inOut",
+        onUpdate: () => aimCeilingSpot(ceilL, leftCeilAim.x, leftCeilAim.y, leftCeilAim.z)
+      }, 4.95);
+      intro.to(ceilL.userData.spot, { intensity: 4.4, duration: 0.7 }, 4.95);
+      intro.to(ceilL.userData.beam.material, { opacity: 0.2, duration: 0.7 }, 4.95);
+      intro.to(rightCeilAim, {
+        x: 3.18, y: 1.05, z: -2.22, duration: 0.95, ease: "power2.inOut",
+        onUpdate: () => aimCeilingSpot(ceilR, rightCeilAim.x, rightCeilAim.y, rightCeilAim.z)
+      }, 5.75);
+      intro.to(ceilR.userData.spot, { intensity: 4.4, duration: 0.7 }, 5.75);
+      intro.to(ceilR.userData.beam.material, { opacity: 0.2, duration: 0.7 }, 5.75);
+      const leftArrival = cameraArrival(camL, 0.58, 1.82, 1);
+      const rightArrival = cameraArrival(camR, 4.28, 1.38, -1);
+      intro.to(leftArrival.state, { p: 1, duration: 2.85, ease: "power1.inOut", onUpdate: leftArrival.apply }, 6.15);
+      intro.to(rightArrival.state, { p: 1, duration: 2.85, ease: "power1.inOut", onUpdate: rightArrival.apply }, 6.42);
+      intro.to(camera.position, { x: restPose().cx, y: restPose().cy, z: restPose().cz, duration: 1.18, ease: "power2.inOut" }, 9.1);
+      intro.to(lookTarget, { x: restPose().lx, y: restPose().ly, z: restPose().lz, duration: 1.18, ease: "power2.inOut" }, 9.1);
+      intro.to(startupCut, { opacity: 1, scale: 1, duration: 0.18 }, 9.78);
+      intro.to(startupCut, { opacity: 0, duration: 0.24 }, 10.05);
+      intro.add(() => { settleSet(); applyRestPose(); }, 10.28);
+      intro.add(openPage, 10.62);
+      intro.timeScale(1.14);
       bootTimer = setTimeout(() => {
         if (document.body.classList.contains("booting")) {
           settleSet();
+          applyRestPose();
           openPage();
         }
-      }, 13000);
+      }, 15000);
     }
     window.replayIntro = replayIntro;
 
-    const look = new THREE.Vector3(0.72, 1.16, -1.16);
+    const look = new THREE.Vector3(2.05, 1.16, -1.08);
 
     const clock = new THREE.Clock();
     function syncHeroBackground() {
@@ -1892,7 +2045,6 @@ section[id] { scroll-margin-top: 90px; }
       requestAnimationFrame(tick);
       if (document.hidden || document.body.classList.contains("past-hero")) { renderState.lastFrame = 0; return; }
       const t = clock.getElapsedTime();
-      // Keep the final background still; redraw only on the REC light state change or resize.
       const recOn = reduceMotion ? 0xff2a2a : (Math.sin(t * 2.4) > 0 ? 0xff2a2a : 0x3a1010);
       if (!introBusy && !renderState.dirty && recOn === renderState.lastRec) return;
       if (introBusy && renderState.lastFrame) {
@@ -1915,6 +2067,7 @@ section[id] { scroll-margin-top: 90px; }
         camR.userData.recGlow.intensity = recLit ? 1.2 : 0.15;
         renderState.lastRec = recOn;
       }
+      look.set(lookTarget.x, lookTarget.y, lookTarget.z);
       camera.lookAt(look);
       renderer.render(scene, camera);
       renderState.dirty = false;
@@ -1923,9 +2076,10 @@ section[id] { scroll-margin-top: 90px; }
 
     addEventListener("resize", () => {
       camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
       setStudioRatio(introBusy ? Math.min(renderState.ratio, introRatio()) : studioPixelRatio());
       renderer.setSize(innerWidth, innerHeight);
-      if (introBusy) applyOrbitPose(); else applyRestPose();
+      if (!introBusy) applyRestPose();
       renderer.shadowMap.needsUpdate = true;
       renderState.dirty = true;
     });
@@ -1949,11 +2103,7 @@ section[id] { scroll-margin-top: 90px; }
     if (document.readyState !== "loading") startPage();
     else addEventListener("DOMContentLoaded", startPage, { once: true });
 
-    ScrollTrigger.create({
-      start: 0,
-      end: () => innerHeight * 0.95,
-      onUpdate: () => syncHeroBackground()
-    });
+
   </script>
 </body>
 </html>
