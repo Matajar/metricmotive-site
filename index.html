@@ -210,9 +210,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     .startup-frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
     .startup-frame::after { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
     .startup-slate {
-      width: min(460px, 82vw);
-      opacity: 0;
-      transform: translateY(18px) scale(0.92);
+      width: min(500px, 82vw);
+      opacity: 1;
+      transform: none;
       filter: drop-shadow(0 28px 50px rgba(0,0,0,0.55));
     }
     .slate-top {
@@ -242,7 +242,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     .slate-action {
       font-size: clamp(52px, 10vw, 78px);
       font-weight: 800;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.14em;
       color: #E3C48A;
       line-height: 1;
       opacity: 0;
@@ -392,7 +392,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     .hero::before {
       content: "";
       position: absolute;
-      inset: 0;
+      top: 0; bottom: 0;
+      left: calc(50% - 50vw);
+      right: calc(50% - 50vw);
       pointer-events: none;
       z-index: 0;
       background: linear-gradient(90deg, rgba(11,26,44,0.78) 0%, rgba(11,26,44,0.42) 34%, rgba(11,26,44,0.08) 58%, transparent 74%);
@@ -904,6 +906,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         background: linear-gradient(180deg, rgba(11,26,44,0.08) 0%, rgba(11,26,44,0.18) 36%, rgba(11,26,44,0.78) 62%, rgba(11,26,44,0.92) 100%);
       }
     }
+    @media (max-width: 980px) and (orientation: portrait) {
+      .hero::before {
+        background: linear-gradient(180deg, rgba(11,26,44,0.04) 0%, rgba(11,26,44,0.08) 34%, rgba(11,26,44,0.72) 61%, rgba(11,26,44,0.93) 100%);
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .rec { animation: none; }
@@ -1274,8 +1281,13 @@ section[id] { scroll-margin-top: 90px; }
 
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: false }); } catch (error) { studioFallback(); throw error; }
+    function studioPixelRatio() {
+      const original = Math.min(devicePixelRatio || 1, 2);
+      const target = Math.max(1.5, Math.min(devicePixelRatio || 1, 2.5));
+      return Math.max(original, Math.min(target, Math.sqrt(6000000 / Math.max(1, innerWidth * innerHeight))));
+    }
+    renderer.setPixelRatio(studioPixelRatio());
     renderer.setSize(innerWidth, innerHeight);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1641,17 +1653,22 @@ section[id] { scroll-margin-top: 90px; }
     const lookTarget = { x: 2.18, y: 1.22, z: -1.55 };
     let introBusy = false;
     function restPose() {
-      const mobile = innerWidth < 760;
-      return mobile
-        ? { cx: 2.18, cy: 2.48, cz: 8.85, lx: 2.18, ly: 0.42, lz: -1.25 }
-        : { cx: 2.42, cy: 1.78, cz: 8.7, lx: 0.72, ly: 1.16, lz: -1.16 };
+      const portrait = innerWidth / innerHeight < 1;
+      if (portrait) {
+        return { cx: 2.18, cy: 2.48, cz: 8.85, lx: 2.18, ly: -0.22, lz: -1.25, fov: innerWidth < 760 ? 50 : 45 };
+      }
+      return { cx: 2.42, cy: 1.78, cz: 8.7, lx: 0.72, ly: 1.16, lz: -1.16, fov: 42 };
     }
     function applyRestPose() {
       const pose = restPose();
       camera.position.set(pose.cx, pose.cy, pose.cz);
+      camera.fov = pose.fov;
+      camera.updateProjectionMatrix();
       lookTarget.x = pose.lx;
       lookTarget.y = pose.ly;
       lookTarget.z = pose.lz;
+      look.set(pose.lx, pose.ly, pose.lz);
+      camera.lookAt(look);
     }
 
     function playShutter() {
@@ -1739,7 +1756,7 @@ section[id] { scroll-margin-top: 90px; }
       applyRestPose();
       parkSet();
       gsap.set(startup, { opacity: 1, scale: 1 });
-      gsap.set(startupSlate, { opacity: 0, y: 18, scale: 0.92 });
+      gsap.set(startupSlate, { opacity: 0, y: 8, scale: 0.98 });
       gsap.set(slateTop, { rotate: -18 });
       gsap.set(slateAction, { opacity: 0, y: 10 });
       gsap.set(startupCut, { opacity: 0, scale: 1.18 });
@@ -1759,10 +1776,10 @@ section[id] { scroll-margin-top: 90px; }
 
       intro = gsap.timeline({
         defaults: { ease: "power3.out" },
-        onComplete: () => { status.textContent = "Studio Live · Are you ready for your podcast?"; }
+        onComplete: () => { hud.textContent = "Studio live · Calicut"; status.textContent = "Studio Live · Are you ready for your podcast?"; }
       });
-      intro.to(startupSlate, { opacity: 1, y: 0, scale: 1, duration: 0.7 }, 0.18);
-      intro.to(slateAction, { opacity: 1, y: 0, duration: 0.5 }, 0.62);
+      intro.to(startupSlate, { opacity: 1, y: 0, scale: 1, duration: 0.42 }, 0);
+      intro.to(slateAction, { opacity: 1, y: 0, duration: 0.38 }, 0.18);
       intro.to(slateTop, {
         rotate: 0,
         duration: 0.22,
@@ -1771,8 +1788,8 @@ section[id] { scroll-margin-top: 90px; }
           hud.textContent = "Action · Metric Motive";
           playShutter();
         }
-      }, 1.35);
-      intro.to(startup, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 1.62);
+      }, 1.55);
+      intro.to(startup, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 1.82);
       intro.to(softL.position, { x: -0.62, duration: 1.9, ease: "power2.out", onUpdate: () => aimSoftbox(softL, 1.18, 1.05, -2.22) }, 1.85);
       intro.to(softR.position, { x: 4.98, duration: 1.9, ease: "power2.out", onUpdate: () => aimSoftbox(softR, 3.18, 1.05, -2.22) }, 2.15);
       intro.to(key, { intensity: 3.7, duration: 1.8 }, 1.9);
@@ -1805,12 +1822,7 @@ section[id] { scroll-margin-top: 90px; }
     }
     window.replayIntro = replayIntro;
 
-    const mouse = { x: 0, y: 0 };
     const look = new THREE.Vector3(0.72, 1.16, -1.16);
-    addEventListener("mousemove", (e) => {
-      mouse.x = (e.clientX / innerWidth) * 2 - 1;
-      mouse.y = -(e.clientY / innerHeight) * 2 + 1;
-    });
 
     const clock = new THREE.Clock();
     function syncHeroBackground() {
@@ -1834,11 +1846,6 @@ section[id] { scroll-margin-top: 90px; }
       camR.userData.recHalo.material.opacity = recLit ? 0.34 : 0.08;
       camL.userData.recGlow.intensity = recLit ? 1.2 : 0.15;
       camR.userData.recGlow.intensity = recLit ? 1.2 : 0.15;
-      const mx = introBusy ? 0 : mouse.x * 0.16;
-      const my = introBusy ? 0 : mouse.y * 0.08;
-      look.x += (lookTarget.x + mx - look.x) * 0.045;
-      look.y += (lookTarget.y + my - look.y) * 0.045;
-      look.z += (lookTarget.z - look.z) * 0.045;
       camera.lookAt(look);
       renderer.render(scene, camera);
     }
@@ -1846,10 +1853,9 @@ section[id] { scroll-margin-top: 90px; }
 
     addEventListener("resize", () => {
       camera.aspect = innerWidth / innerHeight;
-      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(studioPixelRatio());
       renderer.setSize(innerWidth, innerHeight);
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-      if (!introBusy) applyRestPose();
+      applyRestPose();
     });
 
     const startPage = () => {
@@ -1860,7 +1866,7 @@ section[id] { scroll-margin-top: 90px; }
       if (!reduceMotion) {
         gsap.utils.toArray(".reveal").forEach((el) => {
           gsap.from(el, {
-            y: 22, duration: 0.8, ease: "power3.out",
+            opacity: 0, duration: 0.55, ease: "power2.out",
             scrollTrigger: { trigger: el, start: "top 88%" }
           });
         });
@@ -1868,8 +1874,8 @@ section[id] { scroll-margin-top: 90px; }
         document.querySelectorAll(".reveal, .reveal-hero").forEach((el) => { el.style.opacity = 1; el.style.transform = "none"; });
       }
     };
-    if (document.readyState === "complete") startPage();
-    else addEventListener("load", startPage);
+    if (document.readyState !== "loading") startPage();
+    else addEventListener("DOMContentLoaded", startPage, { once: true });
 
     ScrollTrigger.create({
       start: 0,
