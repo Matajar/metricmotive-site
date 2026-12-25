@@ -76,17 +76,25 @@ a:focus-visible {
 
 .brand {
   display: block;
-  flex: 1 1 auto;
+  position: relative;
+  flex: 0 1 240px;
+  width: 240px;
+  max-width: 100%;
   min-width: 0;
+  aspect-ratio: 2.65;
+  overflow: hidden;
   line-height: 0;
 }
 
 .logo {
   display: block;
-  width: min(260px, 70vw);
-  max-height: 88px;
-  object-fit: contain;
-  object-position: left center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
 }
 
 .btn-header {
@@ -513,10 +521,10 @@ h1 {
     align-items: stretch;
   }
 
-  .logo {
-    width: min(240px, 85vw);
+  .brand {
+    flex: 0 0 auto;
+    width: min(215px, 100%);
     margin: 0 auto;
-    object-position: center;
   }
 
   .btn-header {
