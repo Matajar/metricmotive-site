@@ -1,6 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="hero-refresh-reset-20261225">
+  const metricReload = (() => {
+    try {
+      const entry = performance.getEntriesByType("navigation")[0];
+      return entry ? entry.type === "reload" : performance.navigation.type === 1;
+    } catch (_) { return false; }
+  })();
+  function resetMetricHeroOnReload() {
+    if (!metricReload) return;
+    try { history.scrollRestoration = "manual"; } catch (_) {}
+    if (location.hash) {
+      try { history.replaceState(history.state, "", location.pathname + location.search); } catch (_) {}
+    }
+    const root = document.documentElement;
+    const old = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = old;
+    if (document.body) document.body.classList.remove("past-hero");
+  }
+  if (metricReload) {
+    resetMetricHeroOnReload();
+    window.addEventListener("DOMContentLoaded", resetMetricHeroOnReload, { once: true });
+    window.addEventListener("load", resetMetricHeroOnReload, { once: true });
+    window.addEventListener("pageshow", event => {
+      if (!event.persisted) {
+        resetMetricHeroOnReload();
+        requestAnimationFrame(resetMetricHeroOnReload);
+      }
+    }, { once: true });
+  }
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Metric Motive — Business Growth Partner · Calicut</title>
@@ -885,7 +917,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     document.body.classList.add("static-studio");
     document.getElementById("startup").classList.add("is-done");
     document.getElementById("hud-cue").textContent="Metric Motive · Calicut";
-    document.getElementById("studio-status").textContent="Podcast & video studio";
+    document.getElementById("studio-status").textContent="Studio Live · Are you ready for your podcast?";
   }
   window.addEventListener("DOMContentLoaded",()=>setTimeout(studioFallback,6500));
 </script>
@@ -927,6 +959,21 @@ section[id] { scroll-margin-top: 90px; }
   .studio-band .studio-heading { flex-direction: column; align-items: flex-start; }
   .studio-band .studio-frame img { height: auto; max-height: none; }
   .studio-band .studio-caption { position: static; padding: 10px; }
+}
+</style>
+<style id="mobile-card-polish-20261225">
+@media (max-width: 640px) {
+  section:not(.hero) { padding-block: 22px; }
+  section.studio-band { padding-top: 16px; }
+  .cards, .moms-points, .gallery { gap: 7px; }
+  .card { padding: 16px 16px 18px; }
+  .card .num { margin-bottom: 10px; }
+  .card h3 { margin-bottom: 6px; }
+  .moms-stage { gap: 8px; }
+  .moms-copy { padding: 16px; }
+  .moms-point { padding: 13px 14px; }
+  .offer-head, .space-head, .flag-head { gap: 10px; margin-bottom: 14px; }
+  .reception-layout { gap: 14px; }
 }
 </style>
 </head>
@@ -1637,14 +1684,14 @@ section[id] { scroll-margin-top: 90px; }
         softL.userData.spot.intensity = 1.85;
         softR.userData.spot.intensity = 1.85;
         hud.textContent = "Studio live · Calicut";
-        status.textContent = "Podcast studio ready";
+        status.textContent = "Studio Live · Are you ready for your podcast?";
         openPage();
         return;
       }
 
       intro = gsap.timeline({
         defaults: { ease: "power3.out" },
-        onComplete: () => { status.textContent = "Studio live · podcast, chairs and camera ready"; }
+        onComplete: () => { status.textContent = "Studio Live · Are you ready for your podcast?"; }
       });
       intro.to(startupSlate, { opacity: 1, y: 0, scale: 1, duration: 0.55 }, 0.12);
       intro.to(slateAction, { opacity: 1, y: 0, duration: 0.38 }, 0.48);
@@ -1732,6 +1779,8 @@ section[id] { scroll-margin-top: 90px; }
     });
 
     const startPage = () => {
+      resetMetricHeroOnReload();
+      syncHeroBackground();
       replayIntro();
       window.addEventListener("pagehide", () => clearTimeout(bootTimer));
       if (!reduceMotion) {
