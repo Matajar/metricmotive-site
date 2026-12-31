@@ -1783,11 +1783,11 @@ section[id] { scroll-margin-top: 90px; }
       <button class="close-x" type="button" onclick="closeBooking()" aria-label="Close">×</button>
       <p class="section-kicker">MetricMotive.ai</p>
       <h3 id="modal-title">Book Studio Session</h3>
-      <p>Enter your details to prepare a booking enquiry in your email app. You can also call 09037933887.</p>
+      <p>Enter your details and submit your booking enquiry. You can also call 09037933887.</p>
       <form id="booking-form">
-        <input name="name" required placeholder="Your name / brand" />
-        <input name="email" type="email" required placeholder="Email" />
-        <input name="phone" placeholder="Phone" />
+        <input name="name" required maxlength="120" placeholder="Your name / brand" />
+        <input name="email" type="email" required maxlength="254" placeholder="Email" />
+        <input name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="Phone with country code" />
         <select name="service">
           <option>Podcast &amp; video studio</option>
           <option>Photo and video shoot</option>
@@ -1796,10 +1796,11 @@ section[id] { scroll-margin-top: 90px; }
           <option>Software and apps</option>
           <option>Moms &amp; Wives collaboration</option>
         </select>
-        <textarea name="note" placeholder="What do you want to create?"></textarea>
-        <button class="btn-gold" type="submit">Open email app</button>
+        <textarea name="message" required maxlength="2000" placeholder="What do you want to create?"></textarea>
+        <div id="enquiry-security" style="margin:8px 0;"></div>
+        <button class="btn-gold" type="submit">Submit</button>
       </form>
-      <p class="ok" id="modal-ok">Opening your email app with the request…</p>
+      <p class="ok" id="modal-ok" role="status" aria-live="polite"></p>
     </div>
   </div>
 
@@ -1827,20 +1828,6 @@ section[id] { scroll-margin-top: 90px; }
     }
     document.getElementById("booking-modal").addEventListener("click", (e) => {
       if (e.target.id === "booking-modal") closeBooking();
-    });
-    document.getElementById("booking-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = new FormData(e.target);
-      const body = [
-        "Name: " + data.get("name"),
-        "Email: " + data.get("email"),
-        "Phone: " + (data.get("phone") || "-"),
-        "Service: " + data.get("service"),
-        "Note: " + (data.get("note") || "-")
-      ].join("\r\n");
-      document.getElementById("modal-ok").style.display = "block";
-      window.location.href = "mailto:support@metricmotive.ai?subject=" + encodeURIComponent("Studio booking request") + "&body=" + encodeURIComponent(body);
-      setTimeout(closeBooking, 1400);
     });
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2680,5 +2667,69 @@ section[id] { scroll-margin-top: 90px; }
 
 
   </script>
+
+<script>
+(() => {
+  const form = document.getElementById('booking-form'), status = document.getElementById('modal-ok');
+  const button = form.querySelector('button[type="submit"]'), holder = document.getElementById('enquiry-security');
+  let widget = null, loading = false, busy = false;
+  function show(message, error) {
+    status.textContent = message;
+    status.style.display = 'block';
+    status.style.color = error ? '#ffb4a6' : '';
+  }
+  function render() {
+    if (widget !== null || !window.turnstile) return;
+    widget = window.turnstile.render(holder, {
+      sitekey: '0x4AAAAAAHLKD6PAwXCIq_NG', action: 'enquiry', theme: 'dark', size:'flexible',
+      'expired-callback': () => { if (!busy) show('Security check expired. Please verify again.',true); },
+      'error-callback': () => { if (!busy) show('Security check unavailable. Please reload and try again.',true); }
+    });
+  }
+  function load() {
+    if (window.turnstile) { render(); return; }
+    if (loading) return;
+    loading = true;
+    const script=document.createElement('script');
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async=true;
+    script.onload=render;
+    script.onerror=()=>{loading=false;show('Security check unavailable. Please try again.',true);};
+    document.head.appendChild(script);
+  }
+  form.addEventListener('focusin',load);
+  document.addEventListener("click",()=>{ if(document.getElementById("booking-modal").classList.contains("open")) load(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy || !form.reportValidity()) return;
+    load();
+    const token = widget === null ? '' : window.turnstile.getResponse(widget);
+    if (!token) { show('Please complete the security check, then submit.',true); return; }
+    const data=new FormData(form);
+    const payload={name:String(data.get('name')||'').trim(),email:String(data.get('email')||'').trim(),
+      phone:String(data.get('phone')||'').trim(),service:String(data.get('service')||'').trim(),
+      message:String(data.get('message')||'').trim(),token};
+    if (!/^[+0-9() .-]+$/.test(payload.phone) || (payload.phone.match(/[0-9]/g)||[]).length<7 || (payload.phone.match(/[0-9]/g)||[]).length>15) {
+      show('Please enter a valid callback phone number, including country code.',true); return;
+    }
+    busy=true; button.disabled=true; button.textContent='Submitting…'; show('Submitting your enquiry…',false);
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),22000);
+    try {
+      const res=await fetch('https://nxpbgq2pa2.execute-api.ap-southeast-2.amazonaws.com/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal,credentials:'omit',cache:'no-store'});
+      const result=await res.json();
+      if (res.ok && result.ok===true && result.code==='accepted') {
+        form.reset(); show('Thank you. Your enquiry has been received. Our team will contact you shortly.',false);
+      } else if (res.status===503) {
+        show('Delivery could not be confirmed. Your details are retained. Please contact us or try again if necessary.',true);
+      } else {
+        show('Unable to submit. Please verify the details and try again.',true);
+      }
+    } catch (_) { show('Delivery could not be confirmed. Your details are retained. Please contact us or try again if necessary.',true); }
+    finally { clearTimeout(timer); busy=false; button.disabled=false; button.textContent='Submit'; if(widget!==null) { try { window.turnstile.reset(widget); } catch (_) {} } }
+  });
+})();
+</script>
+
 </body>
 </html>
